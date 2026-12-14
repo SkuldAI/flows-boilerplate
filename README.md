@@ -229,3 +229,7 @@ Storybook story runs there with its play function, no browser needed. One server
 HTTP, on a loopback port, to prove the routes, the error bodies and CORS.
 
 Run them without a database configured: `env -u MONGODB_URI -u MONGODB_DB npm test`.
+
+## License
+
+MIT
