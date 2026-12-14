@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "description": "Monorepo starter: @codeinkit/flows action-pipeline server + Vite/React/Capacitor client",
+  "license": "MIT",
   "engines": {
     "node": ">=22.0.0"
   },
