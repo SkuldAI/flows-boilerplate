@@ -20,7 +20,8 @@ import ts from 'typescript';
 export interface Violation { rule: string; file: string; line: number; message: string }
 
 /** The only npm packages `lib/` may value-import. httpError re-exports HttpError from it. */
-export const ALLOWED_LIB_PACKAGES = ['@codeinkit/http-trigger/dist'];
+/** `@codeinkit/*` is the deprecated name of `@skuldai/*`: a project still on it passes too. */
+export const ALLOWED_LIB_PACKAGES = ['@skuldai/http-trigger/dist', '@codeinkit/http-trigger/dist'];
 
 const ALIASES: Record<string, string> = { '@actions/': 'actions', '@infra/': 'infra', '@lib/': 'lib', '@type/': 'types' };
 const FLOW_DENIED_PACKAGES = ['mongoose', 'firebase-admin', 'winston'];

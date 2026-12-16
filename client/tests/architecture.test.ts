@@ -182,7 +182,12 @@ describe('UI-004: no fetch, apiClient, infra/* or server.call in any component',
     ['apiClient', "import { api } from '@/infra/apiClient';\nexport const load = () => api.get('notes');"],
     ['infra/*', "import { buildPorts } from '@/infra/ports';\nexport const p = buildPorts;"],
     ['server.call', "export const run = (unsafe: any) => unsafe.server.call('note/create_note', {});"],
-    ['running a flow', "import { Flows } from '@codeinkit/flows/core';\nexport const f = Flows;"],
+    ['running a flow', "import { Flows } from '@skuldai/flows/core';\nexport const f = Flows;"],
+    ['a HOA', "import { withRetry } from '@skuldai/flows-hoa';\nexport const f = withRetry;"],
+    ['the dom trigger package', "import { createDomTrigger } from '@skuldai/dom-trigger';\nexport const f = createDomTrigger;"],
+    ['running a flow (deprecated @codeinkit name)', "import { Flows } from '@codeinkit/flows/core';\nexport const f = Flows;"],
+    ['a HOA (deprecated @codeinkit name)', "import { withRetry } from '@codeinkit/flows-hoa';\nexport const f = withRetry;"],
+    ['the dom trigger package (deprecated @codeinkit name)', "import { createDomTrigger } from '@codeinkit/dom-trigger';\nexport const f = createDomTrigger;"],
     ['a flow file', "import submit from '@/flows/note/submit_note';\nexport const f = submit;"],
   ];
 
@@ -328,8 +333,10 @@ describe('ESLint boundaries come from the same table', () => {
   it('matches import patterns the way the table documents', () => {
     expect(matchesPattern('@/infra/apiClient', '@/infra/**')).toBe(true);
     expect(matchesPattern('@/infrastructure', '@/infra/**')).toBe(false);
+    expect(matchesPattern('@skuldai/flows/core', '@skuldai/flows')).toBe(true);
+    expect(matchesPattern('@skuldai/flows-hoa', '@skuldai/flows')).toBe(false);
     expect(matchesPattern('@codeinkit/flows/core', '@codeinkit/flows')).toBe(true);
-    expect(matchesPattern('@codeinkit/flows-hoa', '@codeinkit/flows')).toBe(false);
+    expect(matchesPattern('@codeinkit/flows/core', '@skuldai/flows')).toBe(false);
     expect(matchesPattern('@/store/slices/x', '@/store')).toBe(true);
   });
 });
