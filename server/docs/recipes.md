@@ -149,8 +149,8 @@ An example: this starter has no `mail` port and no `src/infra/mail.ts`.
 ## Wrap a step with a HOA
 
 ```ts
-import { withRetry, withTimeout, withFallback, withGuard } from '@codeinkit/flows-hoa'; // 0.2.0-alpha.1
-import type { Action } from '@codeinkit/flows';
+import { withRetry, withTimeout, withFallback, withGuard } from '@skuldai/flows-hoa'; // 0.2.0
+import type { Action } from '@skuldai/flows';
 
 withRetry(withTimeout(fetchRate as Action, { ms: 2000 }), {
     maxAttempts: 3, idempotent: true, backoffMs: 200, retryOn: (e: any) => e?.code === 'ETIMEOUT',

@@ -4,8 +4,8 @@ A monorepo starter for an action-oriented API server plus a React/Capacitor clie
 
 | Package | Stack |
 |---|---|
-| [`server/`](./server) | Node + TypeScript, [`@codeinkit/flows`](https://www.npmjs.com/package/@codeinkit/flows) v4 action pipelines with ports, [`@codeinkit/flows-hoa`](https://www.npmjs.com/package/@codeinkit/flows-hoa), `@codeinkit/http-trigger`, MongoDB/Mongoose, Firebase Admin, Jest |
-| [`client/`](./client) | React + Vite + TypeScript, UI flows on [`@codeinkit/dom-trigger`](https://www.npmjs.com/package/@codeinkit/dom-trigger), Tailwind + shadcn/ui (atomic design), design tokens, Storybook, Redux Toolkit, TanStack Query, react-i18next (en/he + RTL), Firebase auth, Capacitor |
+| [`server/`](./server) | Node + TypeScript, [`@skuldai/flows`](https://www.npmjs.com/package/@skuldai/flows) v4 action pipelines with ports, [`@skuldai/flows-hoa`](https://www.npmjs.com/package/@skuldai/flows-hoa), `@skuldai/http-trigger`, MongoDB/Mongoose, Firebase Admin, Jest |
+| [`client/`](./client) | React + Vite + TypeScript, UI flows on [`@skuldai/dom-trigger`](https://www.npmjs.com/package/@skuldai/dom-trigger), Tailwind + shadcn/ui (atomic design), design tokens, Storybook, Redux Toolkit, TanStack Query, react-i18next (en/he + RTL), Firebase auth, Capacitor |
 | [`scripts/`](./scripts) | Monorepo tooling: setup, dev, build, mobile sync, DB seed/migrate, contracts and events codegen |
 | [`docs/recipes/`](./docs/recipes) | Step-by-step recipes for the common changes |
 
@@ -101,7 +101,7 @@ sealed: they import only pure `lib/` code, and everything with side effects (dat
 logger, config, clock) reaches them as typed, frozen **ports** on the second parameter, `unsafe`,
 built once at boot from `src/infra/`. The only mutable part is `unsafe.state`, declared in each
 flow's header. Retry, timeout, fallback, guard and idempotency are higher-order actions from
-`@codeinkit/flows-hoa`, applied in the flow array. Authentication is the `Authorization: Bearer`
+`@skuldai/flows-hoa`, applied in the flow array. Authentication is the `Authorization: Bearer`
 header only. `src/` may only contain `flows`, `actions`,
 `lib`, `infra`, `triggers` and `types`, and `npm test` fails when the layout drifts. The full rules,
 including the gotchas that will bite you (`data` is JSON-cloned between actions; routes are
@@ -131,7 +131,7 @@ in [client/AGENTS.md](./client/AGENTS.md).
 ## UI flows: the notes example
 
 The client runs flows too. A component dispatches a DOM event, a UI flow (same engine, the browser
-entry `@codeinkit/flows/core`) reacts, calls a server flow through a typed port, and continues.
+entry `@skuldai/flows/core`) reacts, calls a server flow through a typed port, and continues.
 
 ```
 NoteForm ── flows:note.submit ──▶ document ──▶ DomTrigger ──▶ note/submit_note (UI flow)
@@ -212,11 +212,12 @@ by design.
 
 ## Dependencies and status
 
-The server and the client depend on `@codeinkit/flows@4.0.0-alpha.1` and
-`@codeinkit/flows-hoa@0.2.0-alpha.1`, the client also on `@codeinkit/dom-trigger@0.2.0-alpha.0`,
-all pinned exactly (alpha releases). The server uses `@codeinkit/http-trigger@2.1.0`. Storybook
-(`storybook`, `@storybook/react-vite`) is pinned exactly at `10.6.9`. Upgrade them on purpose:
-alpha versions may change.
+The server and the client depend on `@skuldai/flows@4.0.0` and
+`@skuldai/flows-hoa@0.2.0`, the client also on `@skuldai/dom-trigger@0.2.0`,
+all pinned exactly. The server uses `@skuldai/http-trigger@2.1.0`. Storybook
+(`storybook`, `@storybook/react-vite`) is pinned exactly at `10.6.9`. Upgrade them on purpose.
+These packages were published as `@codeinkit/*` before; that name is deprecated (see
+[MIGRATING.md](./MIGRATING.md#from-codeinkit-to-skuldai)).
 
 ## Tests
 

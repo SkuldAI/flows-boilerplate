@@ -72,8 +72,8 @@ No `document`, `window`, `fetch`, storage or React in an action (UIF-001).
  *     • announceCreated           emit flows:note.created
  */
 import { z } from 'zod';
-import { withFallback, withRetry, withTimeout } from '@codeinkit/flows-hoa';
-import type { Action } from '@codeinkit/flows/core';
+import { withFallback, withRetry, withTimeout } from '@skuldai/flows-hoa';
+import type { Action } from '@skuldai/flows/core';
 import { assignIdempotencyKey } from '@/actions/note/assignIdempotencyKey';
 import { duplicateOnServer } from '@/actions/note/duplicateOnServer';
 import { explainDuplicateFailure } from '@/actions/note/explainDuplicateFailure';

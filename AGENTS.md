@@ -13,7 +13,7 @@ before writing code; the rules are MANDATORY.
 Server in one paragraph: `src/` holds `flows/`, `actions/`, `lib/`, `infra/`, `triggers/`, `types/`
 and nothing else. Actions are sealed: they value-import only `@lib/*`. Side effects reach them as
 frozen ports on `unsafe` (`new Flows({ ports })`). `lib/` is pure. Mutation only through declared
-`unsafe.state`. Retry, timeout, fallback, guard, idempotency are HOAs from `@codeinkit/flows-hoa` in
+`unsafe.state`. Retry, timeout, fallback, guard, idempotency are HOAs from `@skuldai/flows-hoa` in
 the flow array. A flow may export zod `input` / `output`: they validate, shape the response and are
 the client contract. A write a client may retry is wrapped with `withIdempotency`.
 `new HttpTrigger(flows, {}, …)`: the unsafe given to HttpTrigger must be `{}`.
