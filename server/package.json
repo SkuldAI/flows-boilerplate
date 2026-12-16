@@ -2,7 +2,7 @@
   "name": "flows-boilerplate-server",
   "version": "1.0.0",
   "private": true,
-  "description": "Action-oriented API server built on @codeinkit/flows",
+  "description": "Action-oriented API server built on @skuldai/flows",
   "main": "dist/index.js",
   "engines": {
     "node": ">=22.0.0"
@@ -18,9 +18,9 @@
     "contracts:check": "node ../scripts/run-in-server.mjs codegen/contracts.ts --check"
   },
   "dependencies": {
-    "@codeinkit/flows": "4.0.0-alpha.1",
-    "@codeinkit/flows-hoa": "0.2.0-alpha.1",
-    "@codeinkit/http-trigger": "2.1.0",
+    "@skuldai/flows": "4.0.0",
+    "@skuldai/flows-hoa": "0.2.0",
+    "@skuldai/http-trigger": "2.1.0",
     "dotenv": "^16.4.5",
     "firebase-admin": "^13.4.0",
     "mongoose": "^8.15.1",

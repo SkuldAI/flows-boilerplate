@@ -2,7 +2,7 @@
 /**
  * Bundle-size budget for the UI-flows runtime.
  *
- * `vite.config.ts` puts @codeinkit/flows/core, @codeinkit/dom-trigger and @codeinkit/flows-hoa
+ * `vite.config.ts` puts @skuldai/flows/core, @skuldai/dom-trigger and @skuldai/flows-hoa
  * (plus `debug`, the one dependency of flows core) into their own chunk, `vendor-flows`. This
  * script builds in memory (nothing is written to dist/), gzips that chunk and fails when it is
  * over the budget.
@@ -19,7 +19,7 @@ const BUDGET = 15_000;
 /** 1 kB = 1000 bytes, the unit Vite prints in its build output. */
 const kb = (bytes) => `${(bytes / 1000).toFixed(2)} kB`;
 
-/** `…/node_modules/@codeinkit/flows/dist/core.js` → `@codeinkit/flows` */
+/** `…/node_modules/@skuldai/flows/dist/core.js` → `@skuldai/flows` */
 function packageOf(id) {
   const match = /node_modules\/((?:@[^/]+\/)?[^/]+)\/(?!.*node_modules\/)/.exec(id.replace(/\\/g, '/'));
   return match ? match[1] : id.startsWith('\0') ? '(bundler helpers)' : '(app)';

@@ -10,7 +10,7 @@ are in [`server/ARCHITECTURE.md`](server/ARCHITECTURE.md).
   action gets them in its second argument. Actions no longer import SDKs, loggers or config.
 - **Sealed actions, pure `lib/`, side effects in `infra/`.** An action value-imports only `@lib/*`.
 - **State is explicit.** Mongoose documents live on `unsafe.state`, declared in each flow's FLOW MAP.
-- **HOAs** (`@codeinkit/flows-hoa`) for retry, timeout, fallback and guard.
+- **HOAs** (`@skuldai/flows-hoa`) for retry, timeout, fallback and guard.
 - **Tests and a self-scan** (`npm test`) enforce the layout.
 
 ## Path mapping
@@ -38,8 +38,9 @@ New: `@infra/*` and `@lib/*` aliases, `server/jest.config.js`, `server/tests/`,
 
 ## Steps for an existing project
 
-1. `npm i @codeinkit/flows@4.0.0-alpha.1 @codeinkit/flows-hoa@0.2.0-alpha.1 --save-exact` in
-   `server/`. Node 16 or newer is required by flows v4 (this repo already needs 22).
+1. `npm uninstall @codeinkit/flows @codeinkit/http-trigger` and
+   `npm i @skuldai/flows@4.0.0 @skuldai/flows-hoa@0.2.0 @skuldai/http-trigger@2.1.0 --save-exact` in
+   `server/` (the packages were renamed, see [From `@codeinkit` to `@skuldai`](#from-codeinkit-to-skuldai)). Node 16 or newer is required by flows v4 (this repo already needs 22).
 2. Add the `@infra/*` and `@lib/*` aliases to `tsconfig.json` `paths` (prefixed aliases only).
 3. Move I/O modules into `src/infra/`, build them into `buildPorts()`, and switch `index.ts` to
    `bootPorts()` + `new Flows({ ports })` + `new HttpTrigger(flows, {}, …)`.
@@ -57,7 +58,7 @@ its own route scoping, `lib/apiClient`).
 
 | Before | Now |
 |---|---|
-| `@codeinkit/dom-trigger@0.1.0-alpha.0`, `@codeinkit/flows-hoa@0.2.0-alpha.0` | `0.2.0-alpha.0` and `0.2.0-alpha.1`, exact pins |
+| `@codeinkit/dom-trigger@0.1.0-alpha.0`, `@codeinkit/flows-hoa@0.2.0-alpha.0` | `@skuldai/dom-trigger@0.2.0` and `@skuldai/flows-hoa@0.2.0`, exact pins (see [From `@codeinkit` to `@skuldai`](#from-codeinkit-to-skuldai)) |
 | Holder counting and `toFlowId` in `src/triggers/dom.ts`, `runtime.scope(prefix)` | **dom-trigger scope:** `trigger.registerModules(modules, { registerFlows: true, scoped })` and `trigger.scope(prefix)`; `<FlowScope>` is unchanged for pages. Hold a scope in a layout route when a flow navigates between pages while it runs (`pages/NotesSection.tsx`) |
 | The booking example on both sides (`flows/booking/*`, the Booking model, `BookingForm`, `BookingList`, the `bookingUi` slice, `useBookings`, `/bookings`) | **Removed.** The notes feature is the example: `NoteForm` → `flows:note.submit` → `note/submit_note` → `note/create_note` / `note/update_note` |
 | Jobs and SSE: `flows/jobs/*`, `infra/jobs.ts`, the `jobs` port, `triggers/jobs.ts`, `lib/sse.ts`, `server.watch()`, the SSE parser, `app/init`, the `storage` port | **Removed** (see "Long-running work" below) |
@@ -101,3 +102,35 @@ instances. Expose that store to actions as a port, like any other dependency.
 | `settings.theme` on the account (`system` / `light` / `dark`) | **Removed** from the schema, the types on both sides and `PATCH /api/account`. `settings` keeps `locale`. No data migration is needed: stored documents may keep the old field, mongoose strict mode does not read, validate or write it, and `toAccountResponse` copies `settings` field by field so it is never sent |
 | `note/reveal_note` polled `unsafe.dom.scrollTo(id)` / `dom.focus(id)` for about 3 s; `NoteCard` had `flowId` (`data-flow-id`) | **Focus after render:** the flow dispatches `revealRequested(id)` (`noteUi.revealId`); `NoteList` passes `reveal` to that `NoteCard`, which focuses itself in an effect, then the list dispatches `revealCleared(id)`. `dom.focus`, `dom.scrollTo`, `getRunTarget` and `data-flow-id` are gone: the `dom` port is `emit` only |
 | `npm run build` built the client into `server/static`, overwriting the tracked placeholder `index.html` (a dirty tree after every build) | **A build changes no tracked file.** Client `build:prod` emits into `client/dist` (the same folder the Capacitor `webDir` uses); the root `npm run build` copies it to `server/dist/spa`. `server/index.ts` serves `spa/` when it has an `index.html` and the placeholder `static/` otherwise (`pickStaticRoot` in `src/lib/staticRoot.ts`). If your deploy script built with `build:prod` and expected files in `server/static`, run the root `npm run build` (or copy `client/dist` to `server/dist/spa` yourself); delete any old build output left in `server/static` except `index.html`, since it is no longer gitignored |
+
+## From `@codeinkit` to `@skuldai`
+
+The `@codeinkit/*` packages are deprecated: they were renamed to `@skuldai/*`. The code is the
+same, only the name changed, so a project moves by changing its dependencies and its imports.
+
+| Before (deprecated) | Now, exact pin | Where |
+|---|---|---|
+| `@codeinkit/flows` (`4.0.0-alpha.1`) | `@skuldai/flows@4.0.0` | server, client |
+| `@codeinkit/flows-hoa` (`0.2.0-alpha.1`) | `@skuldai/flows-hoa@0.2.0` | server, client |
+| `@codeinkit/http-trigger` (`2.1.0`) | `@skuldai/http-trigger@2.1.0` | server |
+| `@codeinkit/dom-trigger` (`0.2.0-alpha.0`) | `@skuldai/dom-trigger@0.2.0` | client |
+
+Steps:
+
+1. In `server/`: `npm uninstall @codeinkit/flows @codeinkit/flows-hoa @codeinkit/http-trigger`,
+   then `npm i @skuldai/flows@4.0.0 @skuldai/flows-hoa@0.2.0 @skuldai/http-trigger@2.1.0 --save-exact`.
+2. In `client/`: `npm uninstall @codeinkit/flows @codeinkit/flows-hoa @codeinkit/dom-trigger`,
+   then `npm i @skuldai/flows@4.0.0 @skuldai/flows-hoa@0.2.0 @skuldai/dom-trigger@0.2.0 --save-exact`.
+3. Replace `@codeinkit/` with `@skuldai/` in every import, in `manualChunks` of
+   `client/vite.config.ts` and in `scripts/codegen/events.ts`. Subpaths keep their names
+   (`@skuldai/flows/core`, `@skuldai/http-trigger/dist`).
+4. Run `npm run events` (the generated `events.gen.ts` imports `@skuldai/dom-trigger`), then
+   `npm run typecheck` and `npm test`.
+
+Move both packages of a project together: `@skuldai/flows-hoa` and `@skuldai/dom-trigger` have
+`@skuldai/flows` as their peer dependency, so do not mix the two names in one package.
+
+The checkers accept both names, so the architecture tests of a project that has not moved yet
+keep working: UI-004 (`client/scripts/uiLayers.mjs`) catches the flows packages under either
+name, and ARCH-002 (`server/tests/support/archCheck.ts`) allows `HttpError` re-exported from
+`@skuldai/http-trigger/dist` or `@codeinkit/http-trigger/dist`.

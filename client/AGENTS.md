@@ -9,8 +9,8 @@ This is the quick reference. The full rules, with the reasons, are in
 [`../docs/recipes/`](../docs/recipes/).
 
 Stack: React + Vite + TypeScript, Capacitor (mobile), shadcn/ui + Radix primitives, Tailwind CSS,
-Redux Toolkit, TanStack Query, `react-router`, `react-i18next`, UI flows on `@codeinkit/flows/core`
-+ `@codeinkit/dom-trigger` + `@codeinkit/flows-hoa` (exact alpha pins), Storybook 10.
+Redux Toolkit, TanStack Query, `react-router`, `react-i18next`, UI flows on `@skuldai/flows/core`
++ `@skuldai/dom-trigger` + `@skuldai/flows-hoa` (exact pins), Storybook 10.
 
 ## 0. Before you finish a client change
 

@@ -1,10 +1,10 @@
 /**
- * Documents the @codeinkit/flows v4 behaviours this boilerplate depends on, using fake ports
+ * Documents the @skuldai/flows v4 behaviours this boilerplate depends on, using fake ports
  * and the real engine. No network, no database.
  */
-import { Flows, SupportedHooks } from '@codeinkit/flows';
-import type { Action } from '@codeinkit/flows';
-import { getHoaMeta, innermostAction, withRetry, withTimeout } from '@codeinkit/flows-hoa';
+import { Flows, SupportedHooks } from '@skuldai/flows';
+import type { Action } from '@skuldai/flows';
+import { getHoaMeta, innermostAction, withRetry, withTimeout } from '@skuldai/flows-hoa';
 import { verifyAuthToken } from '@actions/auth/verifyAuthToken';
 import createNote from '../../src/flows/note/create_note';
 import getNote from '../../src/flows/note/get_note';

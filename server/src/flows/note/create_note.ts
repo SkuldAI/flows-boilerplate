@@ -27,9 +27,9 @@
  * ╚══════════════════════════════════════════════════════════════════════════╝
  */
 import { z } from 'zod';
-import { handleJson } from '@codeinkit/http-trigger/dist';
-import { defineHoa, isIdempotencyError, withIdempotency, withRetry, withTimeout } from '@codeinkit/flows-hoa';
-import type { Action } from '@codeinkit/flows';
+import { handleJson } from '@skuldai/http-trigger/dist';
+import { defineHoa, isIdempotencyError, withIdempotency, withRetry, withTimeout } from '@skuldai/flows-hoa';
+import type { Action } from '@skuldai/flows';
 import { getIP } from '@actions/ip/getIP';
 import { verifyAuthToken } from '@actions/auth/verifyAuthToken';
 import { getUser } from '@actions/account/getUser';

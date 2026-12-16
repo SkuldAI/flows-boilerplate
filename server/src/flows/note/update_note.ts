@@ -22,7 +22,7 @@
  * ╚══════════════════════════════════════════════════════════════════════════╝
  */
 import { z } from 'zod';
-import { handleJson } from '@codeinkit/http-trigger/dist';
+import { handleJson } from '@skuldai/http-trigger/dist';
 import { getIP } from '@actions/ip/getIP';
 import { verifyAuthToken } from '@actions/auth/verifyAuthToken';
 import { getUser } from '@actions/account/getUser';

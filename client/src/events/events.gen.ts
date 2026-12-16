@@ -2,7 +2,7 @@
 // Source: the dom `triggers` and `input` exports of client/src/flows/**.
 // Regenerate with `npm run events`; `npm run events:check` fails when this file is stale.
 
-import type { DomEventMap } from '@codeinkit/dom-trigger';
+import type { DomEventMap } from '@skuldai/dom-trigger';
 
 /** Every UI event a flow listens to: name (without the `flows:` prefix) → detail. */
 export interface UiEvents {

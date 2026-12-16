@@ -3,7 +3,7 @@
  * Runs a TypeScript maintenance script from scripts/db/ inside the SERVER's module context.
  *
  * Why this exists: the scripts live at the repo root (outside server/), but they import
- * server code and server dependencies (@codeinkit/flows, mongoose). This runner bridges that:
+ * server code and server dependencies (@skuldai/flows, mongoose). This runner bridges that:
  *
  *   cwd           = server/                  → `npx ts-node` finds the server's local binary
  *   NODE_PATH     = server/node_modules      → bare imports resolve to the server's deps

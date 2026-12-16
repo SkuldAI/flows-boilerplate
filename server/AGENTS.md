@@ -5,9 +5,9 @@ assistant. These rules are MANDATORY.** The single source of truth is
 [ARCHITECTURE.md](./ARCHITECTURE.md) (mirrored byte-for-byte to `.cursorrules`). This file is the
 quick reference. `CLAUDE.md` points here. Client rules are in [`../client/AGENTS.md`](../client/AGENTS.md).
 
-Stack: `@codeinkit/flows` `4.0.0-alpha.1` (ports), `@codeinkit/flows-hoa` `0.2.0-alpha.1`,
-`@codeinkit/http-trigger` `2.1.0`, zod, Mongoose, Firebase Admin, winston, Jest. The three
-`@codeinkit` versions are exact pins in `package.json`.
+Stack: `@skuldai/flows` `4.0.0` (ports), `@skuldai/flows-hoa` `0.2.0`,
+`@skuldai/http-trigger` `2.1.0`, zod, Mongoose, Firebase Admin, winston, Jest. The three
+`@skuldai` versions are exact pins in `package.json`.
 
 ## Commands
 
@@ -109,9 +109,9 @@ If you changed a flow's `triggers`, `input` or `output`: run `npm run contracts`
  * ╚══════════════════════════════════════════════════════════════════════════╝
  */
 import { z } from 'zod';
-import { handleJson } from '@codeinkit/http-trigger/dist';
-import { withRetry, withTimeout } from '@codeinkit/flows-hoa';
-import type { Action } from '@codeinkit/flows';
+import { handleJson } from '@skuldai/http-trigger/dist';
+import { withRetry, withTimeout } from '@skuldai/flows-hoa';
+import type { Action } from '@skuldai/flows';
 import { getIP } from '@actions/ip/getIP';
 import { verifyAuthToken } from '@actions/auth/verifyAuthToken';
 import { getUser } from '@actions/account/getUser';

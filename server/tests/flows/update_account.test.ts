@@ -1,6 +1,6 @@
 /** account/update_account with fake ports: the whitelist of mutable fields. */
-import { Flows } from '@codeinkit/flows';
-import type { Action } from '@codeinkit/flows';
+import { Flows } from '@skuldai/flows';
+import type { Action } from '@skuldai/flows';
 import updateAccount, { triggers } from '../../src/flows/account/update_account';
 import { ACCOUNT_ID, asModels, fakeAccountDoc, fakeNoteModel, fakePorts, fakeReq, oid } from '../support/fakes';
 

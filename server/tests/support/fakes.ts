@@ -1,6 +1,6 @@
 /** Small fakes for the ports. Each test passes only the `Pick<Unsafe, ...>` its action declares. */
 import { Readable } from 'node:stream';
-import { createMemoryIdempotencyStore } from '@codeinkit/flows-hoa';
+import { createMemoryIdempotencyStore } from '@skuldai/flows-hoa';
 import type { Ports, Unsafe } from '@infra/unsafe';
 import type { IAccount } from '@type/account';
 import type { INote } from '@type/note';

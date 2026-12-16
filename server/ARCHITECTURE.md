@@ -1,9 +1,9 @@
 # Server Architecture Guidelines
 
 This server follows an **Action-Oriented Architecture** built on
-[`@codeinkit/flows`](https://www.npmjs.com/package/@codeinkit/flows) **v4** (ports) and
-[`@codeinkit/flows-hoa`](https://www.npmjs.com/package/@codeinkit/flows-hoa) (higher-order actions).
-Both are pinned to exact alpha versions in `package.json` (`4.0.0-alpha.1` and `0.2.0-alpha.1`).
+[`@skuldai/flows`](https://www.npmjs.com/package/@skuldai/flows) **v4** (ports) and
+[`@skuldai/flows-hoa`](https://www.npmjs.com/package/@skuldai/flows-hoa) (higher-order actions).
+Both are pinned to exact versions in `package.json` (`4.0.0` and `0.2.0`).
 
 > [!CAUTION]
 > The rules in this file are STRICT and MUST be followed without exception by all developers and
@@ -31,11 +31,11 @@ Both are pinned to exact alpha versions in `package.json` (`4.0.0-alpha.1` and `
 
 | Folder | Holds | May import (value imports) |
 |---|---|---|
-| `flows/` | One file per process: `triggers`, optional `input` / `output` zod schemas, the ordered action array, FLOW MAP header. Small flow-local actions (and a flow-local HOA) may live in the file. | `@actions/<domain>/<name>`, `@lib/*`, `@codeinkit/http-trigger/dist` (`handleJson`), `@codeinkit/flows-hoa`, `zod`. Never `@infra/*`, `node:*`, another flow file, or an I/O SDK (`mongoose`, `firebase-admin`, `winston`) |
+| `flows/` | One file per process: `triggers`, optional `input` / `output` zod schemas, the ordered action array, FLOW MAP header. Small flow-local actions (and a flow-local HOA) may live in the file. | `@actions/<domain>/<name>`, `@lib/*`, `@skuldai/http-trigger/dist` (`handleJson`), `@skuldai/flows-hoa`, `zod`. Never `@infra/*`, `node:*`, another flow file, or an I/O SDK (`mongoose`, `firebase-admin`, `winston`) |
 | `actions/` | Reusable single-responsibility steps, one per file: `actions/<domain>/<verb>.ts`. Only things a flow references. | `@lib/*` only |
-| `lib/` | PURE functions and constants: projections, `HttpError` re-export, roles, `validate` (`parseInput`, `shapeOutput`), `idempotency`, `noteResponse`, `accountResponse`. | `@lib/*`, relative files in `lib/`, and the allow-list in `tests/support/archCheck.ts` (`@codeinkit/http-trigger/dist`) |
+| `lib/` | PURE functions and constants: projections, `HttpError` re-export, roles, `validate` (`parseInput`, `shapeOutput`), `idempotency`, `noteResponse`, `accountResponse`. | `@lib/*`, relative files in `lib/`, and the allow-list in `tests/support/archCheck.ts` (`@skuldai/http-trigger/dist`; its deprecated name `@codeinkit/http-trigger/dist` is accepted too) |
 | `infra/` | Side effects, built once at boot: `unsafe.ts` (the typed ports contract), `ports.ts`, `boot.ts`, `mongo.ts`, `firebase.ts`, `logger.ts`, `config.ts`, `clock.ts`, `idempotency.ts`, `models/`. | anything (npm, `node:*`) and other `infra/` files. Never actions or flows. |
-| `triggers/` | Entry points that decide WHEN to run a flow: `interval.ts` (archive sweep). | `infra/` (types and values), `@codeinkit/flows` types |
+| `triggers/` | Entry points that decide WHEN to run a flow: `interval.ts` (archive sweep). | `infra/` (types and values), `@skuldai/flows` types |
 | `types/` | Shared TypeScript interfaces. Type-only: no runtime values. | `import type` only |
 
 `import type` is always allowed, from anywhere. That is how an action names `Unsafe`:
@@ -185,7 +185,7 @@ only for values that cannot survive the JSON clone of `data` (here: Mongoose doc
 - Exactly one step writes a key; every reader comes after the writer; every declared key is written.
 - Prefer returning a projection in `data` and re-loading by id when you can.
 
-## 6. Higher-order actions (`@codeinkit/flows-hoa`)
+## 6. Higher-order actions (`@skuldai/flows-hoa`)
 
 HOAs wrap an action: `withRetry`, `withTimeout`, `withFallback`, `withGuard`, `withIdempotency`.
 Apply them **in the flow array**, never inside an action, never around a lib function.
@@ -213,12 +213,12 @@ Rules:
 - Retry and fallback react to **thrown** errors only. An `HttpError(401)` thrown by a step is final
   unless your `retryOn` says otherwise.
 - The HOAs type `unsafe` as `unknown`, so a typed action needs an `as Action` cast (import
-  `Action` from `@codeinkit/flows`).
+  `Action` from `@skuldai/flows`).
 - `ACTION_ATTEMPT` (see `index.ts`) fires for every attempt, so retries are visible in the logs.
 - When you combine them, `withIdempotency` goes **inside** `withRetry`, and the retry states
   `idempotent: 'via-key'`: `withRetry(withIdempotency(x, …), { maxAttempts: 3, idempotent: 'via-key' })`.
   A failed attempt releases the key, so the next attempt runs.
-- A flow may define its own HOA with `defineHoa` from `@codeinkit/flows-hoa`, as a function in the
+- A flow may define its own HOA with `defineHoa` from `@skuldai/flows-hoa`, as a function in the
   flow file (see `withIdempotencyResponse` below). The FLOW MAP bullet still names the innermost
   action.
 
@@ -239,7 +239,7 @@ sneaking around the test.
 
 ### 8.1 Ports and HttpTrigger: pass `{}`
 
-`@codeinkit/http-trigger` runs every request as
+`@skuldai/http-trigger` runs every request as
 `flows.execute(name, data, { ...unsafe, req, res }, { signal, runId })`. Flows v4 builds the
 action's `unsafe` as `{ ...scope, ...ports, state }` and **rejects** the execution with
 `unsafe key "x" collides with a port` when the scope contains a port key.
@@ -387,7 +387,7 @@ holds the scope and the idempotency key. **Never send an idempotency error's `me
 | Pure helpers and projections | `src/lib/` |
 | Constants | `src/lib/` (or `types/` for type unions) |
 | Errors | `HttpError` from `@lib/httpError` |
-| Retry, timeout, fallback, guard, idempotency | HOAs from `@codeinkit/flows-hoa`, in the flow array |
+| Retry, timeout, fallback, guard, idempotency | HOAs from `@skuldai/flows-hoa`, in the flow array |
 | Waiting (sleep) | `unsafe.clock.sleep` |
 | Maintenance scripts | repo-root `scripts/` (use `bootPorts()`) |
 | Static assets | the client (`client/public/`); `server/static/` holds only the placeholder page |

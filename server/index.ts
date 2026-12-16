@@ -16,8 +16,8 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { Flows, SupportedHooks } from '@codeinkit/flows';
-import HttpTrigger from '@codeinkit/http-trigger';
+import { Flows, SupportedHooks } from '@skuldai/flows';
+import HttpTrigger from '@skuldai/http-trigger';
 import { bootPorts } from '@infra/boot';
 import { logger } from '@infra/logger';
 import { disconnectMongo } from '@infra/mongo';

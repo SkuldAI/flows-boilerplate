@@ -113,12 +113,15 @@ describe('ARCH-002 lib is pure; actions and lib avoid hidden inputs', () => {
     });
 
     it('lets lib import @lib, relative lib files and the allow-listed package, but not other packages', () => {
-        expect(ALLOWED_LIB_PACKAGES).toEqual(['@codeinkit/http-trigger/dist']);
+        expect(ALLOWED_LIB_PACKAGES).toEqual(['@skuldai/http-trigger/dist', '@codeinkit/http-trigger/dist']);
         const ok = checkArchitecture({
-            'lib/a.ts': "import { b } from './b';\nimport { c } from '@lib/c';\nexport { HttpError } from '@codeinkit/http-trigger/dist';\nexport const a = b + c;",
+            'lib/a.ts': "import { b } from './b';\nimport { c } from '@lib/c';\nexport { HttpError } from '@skuldai/http-trigger/dist';\nexport const a = b + c;",
             'lib/b.ts': 'export const b = 1;', 'lib/c.ts': 'export const c = 1;',
         });
         expect(ok).toEqual([]);
+        // A project still on the deprecated @codeinkit name passes too.
+        expect(lib("export { HttpError } from '@codeinkit/http-trigger/dist';")).toEqual([]);
+        expect(lib("export { HttpError } from '@skuldai/http-trigger';").map((v) => v.rule)).toContain('ARCH-002');
         expect(lib("import _ from 'lodash';\nexport const x = _;").map((v) => v.rule)).toContain('ARCH-002');
     });
 
@@ -137,7 +140,8 @@ describe('ARCH-003 flows compose actions', () => {
     });
 
     it('allows type imports from anywhere, @lib/* and the HOA packages', () => {
-        expect(flow("import type { Unsafe } from '@infra/unsafe';\nimport { withRetry } from '@codeinkit/flows-hoa';\nimport { handleJson } from '@codeinkit/http-trigger/dist';\nvoid withRetry; void handleJson;")).toEqual([]);
+        expect(flow("import type { Unsafe } from '@infra/unsafe';\nimport { withRetry } from '@skuldai/flows-hoa';\nimport { handleJson } from '@skuldai/http-trigger/dist';\nvoid withRetry; void handleJson;")).toEqual([]);
+        expect(flow("import { withRetry } from '@codeinkit/flows-hoa';\nimport { handleJson } from '@codeinkit/http-trigger/dist';\nvoid withRetry; void handleJson;")).toEqual([]);
     });
 });
 
@@ -185,7 +189,7 @@ describe('ARCH-007 FLOW MAP matches the flow', () => {
     const flowWith = (header: string, array: string, extra = '') => ({
         'actions/a/one.ts': 'export async function one(d: object, unsafe: { state: { account?: unknown } }) { unsafe.state.account = 1; return d; }',
         'actions/a/two.ts': 'export async function two(d: object) { return d; }',
-        'flows/f/run.ts': `/**\n${header}\n */\nimport { one } from '@actions/a/one';\nimport { two } from '@actions/a/two';\nimport { withRetry } from '@codeinkit/flows-hoa';\nexport default [${array}];\n${extra}`,
+        'flows/f/run.ts': `/**\n${header}\n */\nimport { one } from '@actions/a/one';\nimport { two } from '@actions/a/two';\nimport { withRetry } from '@skuldai/flows-hoa';\nexport default [${array}];\n${extra}`,
     });
     const GOOD = ' * ACTIONS:\n *   • one   first\n *   • two   second\n *\n * STATE (unsafe.state):\n *   • account   written by one';
 

@@ -13,7 +13,7 @@
  */
 import type http from 'node:http';
 import type { FirebaseUser } from '@type/firebase';
-import type { IdempotencyStore } from '@codeinkit/flows-hoa';
+import type { IdempotencyStore } from '@skuldai/flows-hoa';
 import type { Models, State } from '@type/common';
 
 type LogFn = (message: string, meta?: Record<string, unknown>) => void;
@@ -36,7 +36,7 @@ export interface Ports {
     readonly firebase: { readonly verifyIdToken: (idToken: string) => Promise<FirebaseUser> };
     readonly db: { readonly readyState: () => number };
     readonly models: Models;
-    /** Store of `withIdempotency` (@codeinkit/flows-hoa): Idempotency-Key -> stored result. */
+    /** Store of `withIdempotency` (@skuldai/flows-hoa): Idempotency-Key -> stored result. */
     readonly idempotency: IdempotencyStore;
 }
 

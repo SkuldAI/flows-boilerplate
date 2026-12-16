@@ -19,7 +19,7 @@
  * ║                                                                          ║
  * ╚══════════════════════════════════════════════════════════════════════════╝
  */
-import { handleJson } from '@codeinkit/http-trigger/dist';
+import { handleJson } from '@skuldai/http-trigger/dist';
 import { HttpError } from '@lib/httpError';
 import { getIP } from '@actions/ip/getIP';
 import { verifyAuthToken } from '@actions/auth/verifyAuthToken';

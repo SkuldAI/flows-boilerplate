@@ -1,5 +1,5 @@
 /**
- * The notes API over REAL HTTP: the real `@codeinkit/http-trigger` 2.x and the real flow files
+ * The notes API over REAL HTTP: the real `@skuldai/http-trigger` 2.x and the real flow files
  * (registered from the folder, as index.ts does), on a loopback port, with fake ports.
  * No database, nothing leaves the machine.
  *
@@ -8,8 +8,8 @@
  */
 import path from 'node:path';
 import type { AddressInfo } from 'node:net';
-import { Flows } from '@codeinkit/flows';
-import HttpTrigger from '@codeinkit/http-trigger';
+import { Flows } from '@skuldai/flows';
+import HttpTrigger from '@skuldai/http-trigger';
 import { ACCOUNT_ID, asModels, fakeAccountDoc, fakeNoteModel, fakePorts, oid } from '../support/fakes';
 
 const FLOWS_DIR = path.join(__dirname, '..', '..', 'src', 'flows');

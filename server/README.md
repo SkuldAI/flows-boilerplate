@@ -1,8 +1,8 @@
 # server
 
-An action-oriented API server built on [`@codeinkit/flows`](https://www.npmjs.com/package/@codeinkit/flows) v4
-(ports), [`@codeinkit/flows-hoa`](https://www.npmjs.com/package/@codeinkit/flows-hoa) and
-[`@codeinkit/http-trigger`](https://www.npmjs.com/package/@codeinkit/http-trigger), with MongoDB via
+An action-oriented API server built on [`@skuldai/flows`](https://www.npmjs.com/package/@skuldai/flows) v4
+(ports), [`@skuldai/flows-hoa`](https://www.npmjs.com/package/@skuldai/flows-hoa) and
+[`@skuldai/http-trigger`](https://www.npmjs.com/package/@skuldai/http-trigger), with MongoDB via
 Mongoose and Firebase ID-token authentication. Flows declare their request and response as zod
 schemas, from which the client's typed contract is generated.
 

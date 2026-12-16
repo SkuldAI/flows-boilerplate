@@ -5,7 +5,7 @@
  * Components do not import this: organisms use `useEmit(ref)` (hooks/useEmit.ts), which
  * dispatches on their own root element.
  */
-import { createEmitter } from '@codeinkit/dom-trigger';
+import { createEmitter } from '@skuldai/dom-trigger';
 import type { UiEvents } from './events.gen';
 
 export const { emit, listen } = createEmitter<UiEvents>();

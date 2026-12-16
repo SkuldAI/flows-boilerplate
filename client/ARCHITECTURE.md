@@ -1,12 +1,12 @@
 # Client Architecture
 
 The client is a React app in which **what happens is a flow**. Components render and raise events;
-UI flows (the same engine as the server, [`@codeinkit/flows`](https://www.npmjs.com/package/@codeinkit/flows)
-v4, browser entry `@codeinkit/flows/core`) react to those events, talk to the server through typed
+UI flows (the same engine as the server, [`@skuldai/flows`](https://www.npmjs.com/package/@skuldai/flows)
+v4, browser entry `@skuldai/flows/core`) react to those events, talk to the server through typed
 ports and update the store and the query cache.
 
-Pinned versions (exact, see `package.json`): `@codeinkit/flows` `4.0.0-alpha.1`,
-`@codeinkit/dom-trigger` `0.2.0-alpha.0`, `@codeinkit/flows-hoa` `0.2.0-alpha.1`.
+Pinned versions (exact, see `package.json`): `@skuldai/flows` `4.0.0`,
+`@skuldai/dom-trigger` `0.2.0`, `@skuldai/flows-hoa` `0.2.0`.
 
 > [!CAUTION]
 > The rules in this file are STRICT. `npm test` (the UI ratchet) and `npm run lint` (the layer
@@ -47,12 +47,12 @@ NoteForm ── flows:note.submit ──▶ document ──▶ DomTrigger ──
 | `components/organisms/<feature>/` | Feature sections: `useEmit` for domain events, store selectors, read queries through `hooks/`. | molecules, atoms, `hooks/`, `store/`, `lib/` |
 | `components/templates/` | Layout only: slots and structure. | organisms and below, `providers/` |
 | `pages/` | Route handlers: route params, flow scoping, choose a template. | templates and below, `triggers/FlowScope`, `hooks/` |
-| `flows/<domain>/` | UI flows: `triggers`, `input`, the action array, a FLOW MAP header. | `@/actions/*`, `@/lib/*`, `zod`, `@codeinkit/flows-hoa` |
+| `flows/<domain>/` | UI flows: `triggers`, `input`, the action array, a FLOW MAP header. | `@/actions/*`, `@/lib/*`, `zod`, `@skuldai/flows-hoa` |
 | `actions/<domain>/` | UI actions, one per file. | `@/lib/*`, `@/store/slices/*` (action creators) |
 | `lib/` | Pure functions and constants. | `@/lib/*`, small pure packages (`clsx`, `tailwind-merge`) |
 | `infra/` | Everything with side effects: the ports, `authFetch`, `apiClient`, `queryClient`, `env`, `appStorage`, `contracts.gen.ts`. | anything except components, pages, flows, actions, hooks |
 | `triggers/` | `dom.ts` (start/stop the dom trigger, status → store) and `FlowScope.tsx`. | `infra/`, `store/`, `lib/` |
-| `events/` | `events.gen.ts` (generated event map) and the typed emitter. | `@codeinkit/dom-trigger` |
+| `events/` | `events.gen.ts` (generated event map) and the typed emitter. | `@skuldai/dom-trigger` |
 | `hooks/` | `useEmit`, `useFlowEvent`, `useFlowStatus`, the TanStack Query hooks, `useAuth`. | `events/`, `store/`, `infra/apiClient`, `lib/`, `contexts/` |
 | `store/` | Redux Toolkit slices: `flows` (run status), `noteUi`, `account`, `ui`. | `lib/` |
 | `tokens/` | `tokens.json` and the generated `tokens.gen.css`, `tailwind.gen.ts`. | nothing |
@@ -304,7 +304,7 @@ parameters: { app: {
 | UI-001 | Imports only point down the layers: pages > templates > organisms > molecules > atoms. Code outside the UI layers never imports a component or a page; actions, flows and `lib/` keep to their own imports. |
 | UI-002 | No `CustomEvent` or `dispatchEvent` (or event hooks) in atoms, molecules or templates. |
 | UI-003 | No store, query or infra imports in atoms and molecules. Templates: no store, no navigation. |
-| UI-004 | No `fetch`, `apiClient`, `infra/*`, `server.call` or flows runtime in any component (`components/**`, `pages/**`, stories). Pages may import `triggers/FlowScope`. |
+| UI-004 | No `fetch`, `apiClient`, `infra/*`, `server.call` or flows runtime in any component (`components/**`, `pages/**`, stories). Pages may import `triggers/FlowScope`. The flows packages are caught under `@skuldai/*` and under the deprecated `@codeinkit/*`. |
 | UI-005 | Every emitted event has a dom-trigger flow. An orphan event is an error. |
 | UI-006 | Every dom trigger has an emitter or a documented external source. Warning: reported, not failing. |
 | UI-007 | No hex colours, colour functions or inline `style=` in components. Tokens and Tailwind theme classes only. |

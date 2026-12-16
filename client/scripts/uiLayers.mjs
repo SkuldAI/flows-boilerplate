@@ -23,7 +23,7 @@
  *           localStorage, sessionStorage, navigator, fetch or React
  */
 
-/** `domain.verb`: the event-name grammar of @codeinkit/dom-trigger. */
+/** `domain.verb`: the event-name grammar of @skuldai/dom-trigger. */
 export const EVENT_NAME = /^[a-z][a-z0-9-]*(\.[a-z][a-z0-9-]*)+$/;
 
 /** A hex colour (#rgb, #rgba, #rrggbb, #rrggbbaa) or a colour function, inside a string. */
@@ -42,7 +42,9 @@ const QUERY = ['@tanstack/react-query', '@/lib/queryKeys'];
 const INFRA = ['@/infra/**', '@/config/**'];
 const APP_STATE = ['@/hooks/**', '@/contexts/**', '@/providers/**'];
 const EVENTS = ['@/events/**', '@/hooks/useEmit', '@/hooks/useFlowEvent', '@/hooks/useFlowStatus'];
-const FLOWS_RUNTIME = ['@/flows/**', '@/actions/**', '@/triggers/dom', '@codeinkit/flows', '@codeinkit/flows-hoa', '@codeinkit/dom-trigger'];
+/** The flows packages under their current scope, and under the deprecated one a project may still be on. */
+const FLOWS_PACKAGES = ['@skuldai', '@codeinkit'].flatMap((scope) => [`${scope}/flows`, `${scope}/flows-hoa`, `${scope}/dom-trigger`]);
+const FLOWS_RUNTIME = ['@/flows/**', '@/actions/**', '@/triggers/dom', ...FLOWS_PACKAGES];
 const REACT = ['react', 'react-dom', 'react-redux', 'react-router-dom', 'react-i18next', '@tanstack/react-query'];
 const UI = ['@/components/**', '@/pages/**', '@/storybook/**'];
 const NAVIGATION = ['useNavigate', 'Navigate', 'NavLink', 'Link', 'useParams', 'useSearchParams', 'useLocation'];

@@ -7,7 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { EVENT_NAME_RE } from '@codeinkit/dom-trigger';
+import { EVENT_NAME_RE } from '@skuldai/dom-trigger';
 import { uiEventFlows, type UiEvents } from '@/events/events.gen';
 import { EVENTS_FILE, byFlowId, collectEvents, generateEvents, renderEvents } from '../../../scripts/codegen/events';
 import { flowModules } from '../support/runtime';
