@@ -6,7 +6,7 @@
  * renders the element: a flow records WHAT should get focus in the store and the component does
  * it in an effect after render (see `note/reveal_note` and NoteList).
  */
-import { createDomPort } from '@codeinkit/dom-trigger';
+import { createDomPort } from '@skuldai/dom-trigger';
 import type { UiEvents } from '@/events/events.gen';
 import type { Ports } from './unsafe';
 

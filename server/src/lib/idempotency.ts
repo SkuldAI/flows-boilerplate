@@ -2,7 +2,7 @@ import { HttpError } from '@lib/httpError';
 
 export const IDEMPOTENCY_TTL_MS = 24 * 60 * 60 * 1000;
 
-/** The fields every `IdempotencyError` of @codeinkit/flows-hoa carries. */
+/** The fields every `IdempotencyError` of @skuldai/flows-hoa carries. */
 export interface IdempotencyFailure { status: number; code: string; description: string }
 
 /**

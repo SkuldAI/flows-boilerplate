@@ -1,6 +1,6 @@
 /** note/update_note with fake ports: one `input` (route id + body), the whitelist, the `output` shape. */
-import { Flows } from '@codeinkit/flows';
-import type { Action } from '@codeinkit/flows';
+import { Flows } from '@skuldai/flows';
+import type { Action } from '@skuldai/flows';
 import updateNote, { input, output, triggers } from '../../src/flows/note/update_note';
 import { ACCOUNT_ID, asModels, fakeAccountDoc, fakeNoteDoc, fakeNoteModel, fakePorts, fakeReq, oid } from '../support/fakes';
 

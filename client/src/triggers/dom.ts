@@ -10,8 +10,8 @@
  * (`<FlowScope prefix="note/">`, see FlowScope.tsx → `trigger.scope(prefix)`). Scopes are
  * reference-counted; the last release removes those listeners and aborts their runs.
  */
-import { Flows } from '@codeinkit/flows/core';
-import { DomTrigger, type RunStatus } from '@codeinkit/dom-trigger';
+import { Flows } from '@skuldai/flows/core';
+import { DomTrigger, type RunStatus } from '@skuldai/dom-trigger';
 import { serializeError } from '@/lib/flowErrors';
 import { flowStatusChanged } from '@/store/slices/flowsSlice';
 import type { Ports } from '@/infra/unsafe';

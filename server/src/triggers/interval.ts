@@ -13,7 +13,7 @@
  * For multi-instance deployments, add a database-backed lock (an atomic findOneAndUpdate on a
  * settings document) so only one instance runs the sweep per window.
  */
-import type { Flows } from '@codeinkit/flows';
+import type { Flows } from '@skuldai/flows';
 import type { Ports } from '@infra/unsafe';
 
 export function startArchiveSweep(flows: Flows, ports: Readonly<Ports>) {

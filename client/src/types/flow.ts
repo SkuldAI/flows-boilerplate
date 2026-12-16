@@ -1,5 +1,5 @@
-import type { ActionContext } from '@codeinkit/flows/core';
-import type { DomTriggerData } from '@codeinkit/dom-trigger';
+import type { ActionContext } from '@skuldai/flows/core';
+import type { DomTriggerData } from '@skuldai/dom-trigger';
 
 /** The data a UI flow starts with: `{ event, detail, runId, source }` from the dom trigger. */
 export type TriggerData<D = unknown> = DomTriggerData<D>;

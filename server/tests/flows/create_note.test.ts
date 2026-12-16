@@ -2,9 +2,9 @@
  * note/create_note end to end with fake ports: validation through the `input` schema, the 201
  * envelope shaped by `output`, and idempotency (replay, conflict, per-account keys).
  */
-import { Flows } from '@codeinkit/flows';
-import type { Action } from '@codeinkit/flows';
-import { getHoaMeta } from '@codeinkit/flows-hoa';
+import { Flows } from '@skuldai/flows';
+import type { Action } from '@skuldai/flows';
+import { getHoaMeta } from '@skuldai/flows-hoa';
 import createNote, { input, output, triggers } from '../../src/flows/note/create_note';
 import { ACCOUNT_ID, asModels, fakeAccountDoc, fakeNoteModel, fakePorts, fakeReq, flush, oid } from '../support/fakes';
 

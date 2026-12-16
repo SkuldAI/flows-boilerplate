@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { IdempotencyConflictError, IdempotencyInProgressError, IdempotencyKeyRequiredError } from '@codeinkit/flows-hoa';
+import { IdempotencyConflictError, IdempotencyInProgressError, IdempotencyKeyRequiredError } from '@skuldai/flows-hoa';
 import { accountIdempotencyKey, idempotencyHttpError } from '@lib/idempotency';
 import { parseInput, shapeOutput } from '@lib/validate';
 

@@ -4,8 +4,8 @@
  * detail. note/reveal_note, the flow that reacts to the announced fact, is covered at the end.
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { Action } from '@codeinkit/flows/core';
-import { getHoaMeta, innermostAction } from '@codeinkit/flows-hoa';
+import type { Action } from '@skuldai/flows/core';
+import { getHoaMeta, innermostAction } from '@skuldai/flows-hoa';
 import submitNote, { input, triggers } from '@/flows/note/submit_note';
 import { saveNoteOnServer } from '@/actions/note/saveNoteOnServer';
 import { queryKeys } from '@/lib/queryKeys';

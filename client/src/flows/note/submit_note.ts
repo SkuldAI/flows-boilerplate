@@ -28,8 +28,8 @@
  * ╚══════════════════════════════════════════════════════════════════════════╝
  */
 import { z } from 'zod';
-import { withFallback, withGuard, withRetry, withTimeout } from '@codeinkit/flows-hoa';
-import type { Action } from '@codeinkit/flows/core';
+import { withFallback, withGuard, withRetry, withTimeout } from '@skuldai/flows-hoa';
+import type { Action } from '@skuldai/flows/core';
 import { prepareNote } from '@/actions/note/prepareNote';
 import { assignIdempotencyKey } from '@/actions/note/assignIdempotencyKey';
 import { showPending } from '@/actions/note/showPending';

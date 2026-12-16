@@ -1,5 +1,5 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
-import type { RunStatusName } from '@codeinkit/dom-trigger';
+import type { RunStatusName } from '@skuldai/dom-trigger';
 import type { SerializedFlowError } from '@/lib/flowErrors';
 
 /**

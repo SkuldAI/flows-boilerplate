@@ -1,6 +1,6 @@
 /**
  * Mongo-backed idempotency store: the `idempotency` port that `withIdempotency`
- * (@codeinkit/flows-hoa) reads. One document per key:
+ * (@skuldai/flows-hoa) reads. One document per key:
  *
  *   { _id: '<scope>:<accountId>:<Idempotency-Key>', state, fingerprint, result, createdAt, expiresAt }
  *
@@ -11,7 +11,7 @@
  * No I/O happens when the store is built: the model is compiled, queries run on first use.
  */
 import type mongoose from 'mongoose';
-import type { IdempotencyRecord, IdempotencyStore } from '@codeinkit/flows-hoa';
+import type { IdempotencyRecord, IdempotencyStore } from '@skuldai/flows-hoa';
 
 interface IdempotencyDoc extends IdempotencyRecord { _id: string; expiresAt: Date }
 

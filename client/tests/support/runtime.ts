@@ -3,7 +3,7 @@
  * trigger, in plain Node: the trigger listens on an `EventTarget` instead of the document, and
  * every port is a fake.
  */
-import type { RunStatus } from '@codeinkit/dom-trigger';
+import type { RunStatus } from '@skuldai/dom-trigger';
 import { startDomTrigger } from '@/triggers/dom';
 import type { UiEvents } from '@/events/events.gen';
 import type { Fakes } from './fakePorts';

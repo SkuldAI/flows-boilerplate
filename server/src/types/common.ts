@@ -44,7 +44,7 @@ export interface FlowResponse {
     httpSent?: boolean;
 }
 
-/** The `triggers` export shape recognised by @codeinkit/http-trigger. */
+/** The `triggers` export shape recognised by @skuldai/http-trigger. */
 export interface HttpTriggerDefinition {
     type: 'http';
     method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
